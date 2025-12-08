@@ -1,0 +1,374 @@
+/* BrakeCalc Styles - Скопировано с Avito */
+/* Скопировано с Avito */
+/* Основной синий: #4A90E2 */
+/* Белый фон: #FFFFFF */
+/* Серый фон: #F5F5F5 */
+/* Тень карточек: 0 2px 4px rgba(0,0,0,0.1) */
+/* Hover-эффект: 0 4px 8px rgba(0,0,0,0.15) */
+
+:root {
+    --avito-blue: #4a90e2;
+    --avito-white: #ffffff;
+    --avito-light-gray: #f5f5f5;
+    --avito-gray: #e6e6e6;
+    --avito-dark-gray: #333333;
+    --avito-text: #222222;
+    --avito-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    --avito-shadow-hover: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--avito-light-gray);
+    color: var(--avito-text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header {
+    background-color: var(--avito-white);
+    border-bottom: 1px solid var(--avito-gray);
+    padding: 15px 0;
+    box-shadow: var(--avito-shadow);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-link {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--avito-blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.home-link:hover {
+    color: #3a7bc8;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-input {
+    padding: 10px 15px;
+    border: 2px solid var(--avito-gray);
+    border-radius: 6px;
+    font-size: 16px;
+    width: 300px;
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--avito-blue);
+}
+
+.search-button {
+    background-color: var(--avito-blue);
+    color: var(--avito-white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: #3a7bc8;
+}
+
+.main {
+    padding: 30px 0;
+}
+
+h1 {
+    color: var(--avito-dark-gray);
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.card {
+    background: var(--avito-white);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--avito-shadow);
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: var(--avito-shadow-hover);
+}
+
+.calculation-card {
+    background: var(--avito-white);
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 40px;
+    box-shadow: var(--avito-shadow);
+    border-left: 4px solid var(--avito-blue);
+    transition: all 0.3s ease;
+}
+
+.calculation-card:hover {
+    box-shadow: var(--avito-shadow-hover);
+    transform: translateY(-2px);
+}
+
+.calculation-card h3 {
+    color: var(--avito-blue);
+    margin-bottom: 15px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.service-card {
+    background: var(--avito-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--avito-shadow);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.service-card:hover {
+    box-shadow: var(--avito-shadow-hover);
+    transform: translateY(-3px);
+}
+
+.service-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--avito-gray);
+}
+
+.service-info {
+    padding: 20px;
+}
+
+.service-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--avito-dark-gray);
+}
+
+.service-coef, .service-price {
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.service-detail {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.service-detail-image img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: var(--avito-shadow);
+}
+
+.service-detail-info h1 {
+    margin-bottom: 20px;
+}
+
+.service-specs {
+    background: var(--avito-white);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: var(--avito-shadow);
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--avito-gray);
+}
+
+.spec-item:last-child {
+    border-bottom: none;
+}
+
+.spec-label {
+    font-weight: bold;
+    color: var(--avito-dark-gray);
+}
+
+.spec-value {
+    color: var(--avito-blue);
+    font-weight: bold;
+}
+
+.service-description {
+    background: var(--avito-white);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--avito-shadow);
+}
+
+.service-description h3 {
+    margin-bottom: 15px;
+    color: var(--avito-dark-gray);
+}
+
+.calculation-info {
+    margin-bottom: 40px;
+}
+
+.params-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.param-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: var(--avito-light-gray);
+    border-radius: 6px;
+}
+
+.param-label {
+    font-weight: bold;
+}
+
+.param-value {
+    color: var(--avito-blue);
+    font-weight: bold;
+}
+
+.highlight {
+    color: #e74c3c;
+    font-size: 18px;
+}
+
+.selected-services {
+    margin-bottom: 30px;
+}
+
+.selected-services h2 {
+    margin-bottom: 20px;
+}
+
+.selected-service-card {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+.service-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.service-main-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.service-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--avito-dark-gray);
+}
+
+.service-details {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.service-weight {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+
+.weight-input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid var(--avito-gray);
+    border-radius: 4px;
+    text-align: center;
+}
+
+.back-button {
+    display: inline-block;
+    background-color: var(--avito-blue);
+    color: var(--avito-white);
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #3a7bc8;
+}
+
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.no-results p {
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    .service-detail {
+        grid-template-columns: 1fr;
+    }
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .search-input {
+        width: 100%;
+    }
+    .selected-service-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}

@@ -1,0 +1,37 @@
+{% extends 'calculator/base.html' %}
+{% block header_content %}
+    <form method="get" class="search-form">
+        <input type="text" name="search" placeholder="Поиск условий или резины..." value="{{ search_query }}" class="search-input">
+        <button type="submit" class="search-button">Найти</button>
+    </form>
+{% endblock %}
+{% block content %}
+    <h1>Условия для расчета тормозного пути</h1>
+    <div class="calculation-card" onclick="location.href='{% url 'calculation_detail' %}';" style="cursor: pointer;">
+        <h3>📊 Текущий расчет</h3>
+        <p><strong>Скорость:</strong> {{ calculation.speed_kmh }} км/ч</p>
+        <p><strong>Кол-во условий:</strong> {{ services_count }}</p>
+        <p><strong>Тормозной путь:</strong> {{ calculation.result_braking_distance }} м</p>
+    </div>
+    <div class="services-grid">
+        {% for service in services %}
+        <div class="service-card" onclick="location.href='{% url 'service_detail' service.id %}';">
+            <img src="{{ service.image_url }}" alt="{{ service.name }}" class="service-image">
+            <div class="service-info">
+                <h3 class="service-name">{{ service.name }}</h3>
+                <p class="service-coef">Коэфф. сцепления: <strong>{{ service.friction_coef }}</strong></p>
+                {% if service.price > 0 %}
+                <p class="service-price">Цена: {{ service.price }} руб.</p>
+                {% else %}
+                <p class="service-price">Условие</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% if not services %}
+    <div class="no-results">
+        <p>Ничего не найдено по запросу "{{ search_query }}"</p>
+    </div>
+    {% endif %}
+{% endblock %}

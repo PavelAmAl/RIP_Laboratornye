@@ -1,0 +1,46 @@
+{% extends 'calculator/base.html' %}
+{% block title %}Расчет #{{ calculation.id }} - BrakeCalc{% endblock %}
+{% block content %}
+<div class="calculation-detail">
+    <h1>📊 Детали расчета #{{ calculation.id }}</h1>
+    <div class="calculation-info card">
+        <h2>Параметры расчета</h2>
+        <div class="params-grid">
+            <div class="param-item">
+                <span class="param-label">Скорость автомобиля:</span>
+                <span class="param-value">{{ calculation.speed_kmh }} км/ч</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label">Тормозной путь:</span>
+                <span class="param-value highlight">{{ calculation.result_braking_distance }} метров</span>
+            </div>
+            <div class="param-item">
+                <span class="param-label">Количество условий:</span>
+                <span class="param-value">{{ selected_services|length }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="selected-services">
+        <h2>Выбранные условия для расчета:</h2>
+        {% for service in selected_services %}
+        <div class="selected-service-card card">
+            <img src="{{ service.image_url }}" alt="{{ service.name }}" class="service-thumb">
+            <div class="service-main-info">
+                <h3 class="service-title">{{ service.name }}</h3>
+                <div class="service-details">
+                    <span class="coef">Коэфф. сцепления: {{ service.friction_coef }}</span>
+                    {% if service.price > 0 %}
+                    <span class="price">Цена: {{ service.price }} руб.</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="service-weight">
+                <label for="weight-{{ service.id }}">Вес условия:</label>
+                <input type="number" id="weight-{{ service.id }}" value="1" min="0.1" max="10" step="0.1" class="weight-input">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <a href="{% url 'service_list' %}" class="back-button">← Назад к списку условий</a>
+</div>
+{% endblock %}
